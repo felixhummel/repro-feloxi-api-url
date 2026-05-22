@@ -8,7 +8,7 @@ networks:
     name: core_default
 
 services:
-  api:
+  different-api-service-name:
     image: ghcr.io/thesaadmirza/feloxi/api:1.2.0
     environment:
       - DATABASE_URL=postgresql://fp:feloxi@feloxi-postgres:5432/feloxi
@@ -40,9 +40,9 @@ services:
     container_name: feloxi-web
     environment:
       - NODE_ENV=production
-      - API_URL=http://api:8080
+      - API_URL=http://different-api-service-name:8080
     depends_on:
-      api:
+      different-api-service-name:
         condition: service_healthy
     restart: unless-stopped
     networks:
